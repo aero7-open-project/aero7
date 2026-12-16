@@ -1,0 +1,53 @@
+name: Desktop or component bug
+description: Report an installed Aero7 or component problem without an ISO checksum
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for problems in an installed Aero7 session or one of its components. For ISO boot, installation, or partitioning problems, use the separate **Bug report** form.
+        For a component bug, first open or find the issue in that component's repository. Link it below, then add a link back to this Aero7 issue from the component issue. Do not copy private support details into either public issue.
+        Remove personal information, credentials, and private machine data from logs and screenshots. Report vulnerabilities privately through the **Security** tab.
+  - type: input
+    id: component
+    attributes:
+      label: Affected component
+      placeholder: SevenTasks, File Explorer, Control Panel, or Unknown
+    validations:
+      required: true
+  - type: input
+    id: component_issue
+    attributes:
+      label: Component issue link
+      description: Include the component issue URL if known. Leave blank for cross-component problems or if the affected repository is not yet known.
+      placeholder: https://github.com/aero7-open-project/aero7-desktop/issues/123
+  - type: input
+    id: version
+    attributes:
+      label: Aero7 or component version
+      description: Give the installed release or package version if known. No ISO checksum is required.
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: List the actions needed to see the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Relevant setup, logs, or screenshots
+      description: Include relevant details such as Wayland or X11, monitor count, or a sanitized excerpt. Do not include private support ticket numbers.
