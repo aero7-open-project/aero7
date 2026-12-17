@@ -76,12 +76,12 @@ download_bundle() {
     --logfile "$staging/$name-pacman.log" \
     -Sw --noconfirm --ask=4 -- "$@"
   find "$cache" -maxdepth 1 -type f -name '*.part' -print -quit \
-    | grep -q . && {
+    | grep . >/dev/null && {
       printf 'An incomplete download remains in %s.\n' "$cache" >&2
       exit 1
     }
   find "$cache" -maxdepth 1 -type f -name '*.pkg.tar.*' ! -name '*.sig' -print -quit \
-    | grep -q . || {
+    | grep . >/dev/null || {
       printf 'No packages were downloaded into %s.\n' "$cache" >&2
       exit 1
     }

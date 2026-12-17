@@ -34,11 +34,11 @@ if ((${#tracked_readmes[@]} != 1)) || [[ "${tracked_readmes[0]:-}" != "README.md
 fi
 if git -C "$project_root" ls-files \
     | grep -v '^out/\.gitkeep$' \
-    | grep -Eq '(^|/)(__pycache__|build|work|out|\.cache)(/|$)|\.(iso|qcow2|raw|img|fd|log|pyc)$'; then
+    | grep -E '(^|/)(__pycache__|build|work|out|\.cache)(/|$)|\.(iso|qcow2|raw|img|fd|log|pyc)$' >/dev/null; then
   printf 'Generated build output is tracked in the source repository.\n' >&2
   exit 1
 fi
-if git -C "$project_root" ls-files | grep -Eq '^aero_desktop/'; then
+if git -C "$project_root" ls-files | grep -E '^aero_desktop/' >/dev/null; then
   printf 'Aero7-shell source is tracked inside the ISO repository.\n' >&2
   exit 1
 fi
@@ -58,7 +58,7 @@ optional_package_names="$project_root/config/beta2-optional-package-names.txt"
 if comm -12 \
     <(grep -Ev '^[[:space:]]*(#|$)' "$local_package_names" | sort -u) \
     <(grep -Ev '^[[:space:]]*(#|$)' "$optional_package_names" | sort -u) \
-    | grep -q .; then
+    | grep . >/dev/null; then
   printf 'A Beta 2 package is declared as both required and optional.\n' >&2
   exit 1
 fi
@@ -439,7 +439,7 @@ for required_file in \
 done
 if find "$project_root/installer/assets/aero-shell" -maxdepth 1 -type f \
     \( -name 'aero_bg_1.png' -o -name 'aero_bg_2.jpeg' -o -name 'aero_bg_3.jpg' \) \
-    -print -quit | grep -q .; then
+    -print -quit | grep . >/dev/null; then
   printf 'A retired desktop wallpaper is still bundled.\n' >&2
   exit 1
 fi
@@ -479,7 +479,7 @@ branding_visible_bounds="$(
   exit 1
 }
 magick identify -format '%[channels]' \
-  "$project_root/installer/assets/aero7-sddm-branding.png" | grep -qi 'a' || {
+  "$project_root/installer/assets/aero7-sddm-branding.png" | grep -i 'a' >/dev/null || {
   printf 'SDDM branding must retain a transparent alpha channel.\n' >&2
   exit 1
 }
@@ -542,7 +542,7 @@ for logo_asset in aero7-logo-circle.png aero7-logo-plain.png; do
     exit 1
   }
   magick identify -format '%[channels]' \
-    "$project_root/installer/assets/$logo_asset" | grep -qi 'a' || {
+    "$project_root/installer/assets/$logo_asset" | grep -i 'a' >/dev/null || {
     printf '%s must retain a transparent alpha channel.\n' "$logo_asset" >&2
     exit 1
   }
@@ -688,7 +688,7 @@ grep -Fq 'new Panel("io.gitgud.wackyideas.panel")' \
 }
 if sed -n '/aero7_apply_plasma_layout()/,/^}/p' \
     "$source_path/lib/plasma.sh" | \
-    grep -Fq 'org.kde.plasma.icontasks'; then
+    grep -F 'org.kde.plasma.icontasks' >/dev/null; then
   printf 'The pinned shell layout still creates a duplicate stock KDE taskbar.\n' >&2
   exit 1
 fi

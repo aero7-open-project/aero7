@@ -21,7 +21,7 @@ jobs:
       - name: Install validation tools
         run: >-
           pacman -Syu --noconfirm --needed
-          git imagemagick python qt6-declarative ripgrep shellcheck
+          git imagemagick nodejs python qt6-declarative ripgrep shellcheck
 
       - name: Check out Aero7 ISO
         uses: actions/checkout@v7
